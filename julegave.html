@@ -1,0 +1,830 @@
+
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Christmas Story ❤️</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap');
+
+:root{
+  --wine:#681f32;--wine2:#8b3047;--green:#183e32;
+  --green2:#285b48;--gold:#d8b66d;--cream:#fff8ed;
+  --ink:#382b29;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;min-height:100vh;color:var(--ink);
+  font-family:'DM Sans',sans-serif;
+  background:radial-gradient(ellipse at top,#f9e9d7 0%,transparent 55%),linear-gradient(145deg,#17392f,#421d2b 75%);
+  overflow-x:hidden;
+}
+button{font:inherit;cursor:pointer}
+button:disabled{opacity:.55;cursor:not-allowed}
+.snow{
+  position:fixed;top:-20px;color:white;pointer-events:none;
+  z-index:20;animation:fall linear infinite;opacity:.75;
+}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+.hearts-layer,.confetti-layer{
+  position:fixed;inset:0;pointer-events:none;z-index:100;overflow:hidden;
+}
+.floating-heart{
+  position:absolute;bottom:-30px;animation:heartUp 3s ease-out forwards;font-size:24px;
+}
+@keyframes heartUp{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+.confetti{
+  position:absolute;top:-15px;width:9px;height:14px;
+  animation:confettiFall 3s linear forwards;
+}
+@keyframes confettiFall{to{transform:translateY(110vh) rotate(900deg);opacity:0}}
+.wrapper{width:min(900px,94%);margin:0 auto;padding:25px 0 70px}
+header{text-align:center;color:var(--cream);padding:30px 10px 24px}
+.eyebrow{color:var(--gold);text-transform:uppercase;letter-spacing:4px;font-size:11px}
+h1,h2,h3,.serif{font-family:'Cormorant Garamond',serif}
+h1{font-size:clamp(42px,8vw,72px);font-weight:500;line-height:1;margin:15px 0 12px}
+header p{color:#f2dfd1;line-height:1.6}
+.gold{color:#b48a3d!important}
+.small{font-size:13px;color:#8b7770;line-height:1.6}
+.panel{
+  background:var(--cream);border:1px solid rgba(216,182,109,.7);
+  border-radius:22px;padding:clamp(20px,5vw,38px);
+  box-shadow:0 18px 55px #160d0d55;margin-bottom:22px;position:relative;overflow:hidden;
+}
+.panel:before{content:"✦";position:absolute;right:18px;top:12px;color:#d8b66d;opacity:.5;font-size:23px}
+.center{text-align:center}
+.hidden{display:none!important}
+h2{color:var(--wine);font-size:clamp(29px,5vw,42px);font-weight:600;margin:4px 0 14px}
+h3{font-size:25px;color:var(--green);margin:12px 0}
+p{line-height:1.65}
+.btn{
+  border:0;border-radius:30px;padding:13px 23px;color:white;
+  background:linear-gradient(135deg,var(--wine2),var(--wine));
+  box-shadow:0 5px 15px #681f3230;transition:.2s;font-weight:700;
+}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.1)}
+.btn.green{background:linear-gradient(135deg,var(--green2),var(--green))}
+.btn.goldbtn{background:linear-gradient(135deg,#d9b96f,#a47a35);color:#39291a}
+.btn.outline{background:transparent;color:var(--wine);border:1px solid var(--wine);box-shadow:none}
+.btn-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+input[type=password]{
+  padding:14px 17px;border:1px solid #d6c3a9;border-radius:12px;
+  width:min(100%,300px);font:inherit;text-align:center;background:white;color:var(--ink);
+}
+.error{color:#b12639;font-size:13px;min-height:20px}
+.progress-wrap{background:#e9ddcc;height:9px;border-radius:20px;overflow:hidden;margin:10px 0 18px}
+.progress-bar{height:100%;width:0%;background:linear-gradient(90deg,#a77b35,#e2c47d);transition:width .5s}
+.progress-label{font-size:12px;color:#8a7468}
+.nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:20px 0}
+.nav button{border:1px solid #c9b89f;border-radius:30px;padding:8px 13px;background:#fff8ed;color:#7b6559;font-size:12px}
+.nav button.active{background:var(--wine);color:white;border-color:var(--wine)}
+.nav button.locked{opacity:.4}
+.chapter-tag{color:#a17a39;text-transform:uppercase;letter-spacing:2px;font-size:11px;font-weight:700}
+.riddle{
+  background:#f3e7d5;border-radius:16px;padding:20px;margin:20px 0;
+  font-family:'Cormorant Garamond',serif;font-size:23px;line-height:1.4;
+}
+.object-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:20px 0}
+.object{
+  border:1px solid #e4d3bc;background:#fffdf8;border-radius:14px;
+  min-height:68px;font-size:30px;transition:.2s;
+}
+.object:hover{transform:scale(1.06);background:#f7ecd9}
+.object.found{background:#dcebdd;border:2px solid #59866b;transform:scale(.94)}
+.object.wrong{background:#f6d8d8;animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.memory-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:20px 0}
+.memory-card{min-height:82px;border:0;border-radius:13px;background:var(--green);color:white;font-size:30px;transition:.35s}
+.memory-card.open,.memory-card.matched{background:#f0dfc1;color:var(--wine);border:1px solid #d6bd8b}
+.memory-card.matched{opacity:.65}
+
+/* QUIZ */
+.quiz-progress{font-size:12px;color:#9a7843;letter-spacing:1px;text-transform:uppercase}
+.quiz-question{
+  background:#f5eadb;border-radius:17px;padding:24px 18px;margin:18px 0;
+  text-align:center;min-height:110px;
+}
+.quiz-question h3{font-size:28px;color:var(--wine);margin:0}
+.quiz-answers{display:grid;gap:11px;margin:18px 0}
+.quiz-answer{
+  border:2px solid #ddcdb8;border-radius:13px;padding:15px 13px;
+  text-align:center;background:#fffdf8;color:var(--ink);font-weight:600;
+  transition:.2s;
+}
+.quiz-answer:hover:not(:disabled){border-color:#b48a3d;transform:translateY(-2px)}
+.quiz-answer.wrong{background:#f7dada;border-color:#c94c4c;color:#8f2020;animation:shake .3s}
+.quiz-answer.correct{background:#dceedd;border-color:#589565;color:#205d35}
+.quiz-feedback{
+  min-height:60px;text-align:center;font-weight:700;
+  font-size:17px;color:var(--wine);padding:10px 5px;
+}
+.yay{
+  color:#287943;font-family:'Cormorant Garamond',serif;font-size:38px;
+  font-weight:700;animation:yayPop .5s ease both;
+}
+@keyframes yayPop{
+  0%{transform:scale(.3) rotate(-10deg);opacity:0}
+  70%{transform:scale(1.2) rotate(5deg);opacity:1}
+  100%{transform:scale(1)}
+}
+.quiz-next{margin-top:10px}
+
+/* WHEEL */
+.wheel-area{display:flex;justify-content:center;margin:25px 0}
+#wheel{
+  width:min(310px,80vw);height:min(310px,80vw);border-radius:50%;
+  border:8px solid #d8b66d;box-shadow:0 8px 25px #321b1b35;
+  transition:transform 4s cubic-bezier(.12,.75,.1,1);
+}
+.wheel-pointer{font-size:30px;text-align:center;margin-bottom:-20px;position:relative;z-index:2;color:var(--wine)}
+.prize{font-family:'Cormorant Garamond',serif;font-size:26px;color:var(--wine);min-height:38px}
+.spin-count{font-size:13px;color:#8a7468}
+
+/* SCRATCH */
+.scratch{
+  position:relative;width:100%;max-width:430px;height:155px;margin:20px auto;
+  border-radius:15px;overflow:hidden;
+  background:linear-gradient(135deg,#f6e5c4,#fff7e7);
+  border:1px solid #d8b66d;display:flex;align-items:center;justify-content:center;
+  text-align:center;padding:15px;
+}
+.scratch-reward{color:var(--wine);font-family:'Cormorant Garamond',serif;font-size:25px;font-weight:700}
+#scratchCanvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+
+/* ENVELOPES */
+.envelopes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0}
+.envelope{
+  min-height:130px;border:1px solid #d7bd8c;border-radius:14px;
+  background:linear-gradient(145deg,#f8e6d6,#eed2c4);color:var(--wine);
+  padding:14px 8px;font-family:'Cormorant Garamond',serif;font-size:18px;transition:.25s;
+}
+.envelope:hover{transform:translateY(-5px)}
+.envelope.opened{background:#e4ecdf;border-color:#719477}
+.message{
+  background:#f4e8d8;border-radius:15px;padding:20px;margin:15px 0;
+  font-family:'Cormorant Garamond',serif;font-size:23px;line-height:1.5;color:var(--wine);
+  animation:messageIn .4s ease both;
+}
+@keyframes messageIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.reason{display:inline-block;background:#f1e4d2;border-radius:20px;padding:9px 14px;margin:5px;color:#6b3b42}
+.modal{
+  position:fixed;inset:0;background:#160e0edb;z-index:200;
+  display:flex;align-items:center;justify-content:center;padding:20px;
+}
+.modal-box{
+  background:var(--cream);border:1px solid var(--gold);border-radius:22px;
+  padding:30px;text-align:center;width:min(450px,100%);box-shadow:0 20px 70px #0007;
+}
+.modal-box h2{font-size:36px}
+footer{text-align:center;color:#ead9c9;opacity:.8;font-size:12px;padding:25px 0}
+
+@media(max-width:520px){
+  .object-grid{grid-template-columns:repeat(4,1fr);gap:7px}
+  .object{min-height:58px;font-size:26px}
+  .memory-grid{gap:7px}
+  .memory-card{min-height:67px;font-size:26px}
+  .envelopes{grid-template-columns:1fr}
+  .envelope{min-height:85px}
+  .panel{border-radius:17px}
+}
+</style>
+</head>
+
+<body>
+<div class="hearts-layer" id="heartsLayer"></div>
+<div class="confetti-layer" id="confettiLayer"></div>
+
+<div class="wrapper">
+<header>
+  <div class="eyebrow">A little Christmas surprise</div>
+  <h1>Our Christmas Story</h1>
+  <p>En lille rejse gennem vores minder, grin og kærlighed ❤️</p>
+  <div style="font-size:27px;margin-top:12px">✦ ❄️ ✦</div>
+</header>
+
+<section class="panel center" id="login">
+  <div style="font-size:45px">🔐</div>
+  <h2>Kun for dig</h2>
+  <p>For at åbne din juleoverraskelse skal du bruge vores hemmelige kode.</p>
+  <p class="small">Et lille hint: En helt særlig dato for os ❤️</p>
+  <input id="password" type="password" placeholder="Indtast koden">
+  <div class="error" id="loginError"></div>
+  <button class="btn" onclick="unlock()">Åbn vores historie ❤️</button>
+</section>
+
+<main id="game" class="hidden">
+  <section class="panel center">
+    <div class="chapter-tag">Vores lille eventyr</div>
+    <h2>Velkommen, min skat ❤️</h2>
+    <p>Du skal igennem seks kapitler. Hvert kapitel gemmer på en lille udfordring, et minde eller en overraskelse.</p>
+    <div class="progress-label" id="progressLabel">0 ud af 6 kapitler gennemført</div>
+    <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+    <div class="nav" id="nav"></div>
+  </section>
+
+  <!-- KAPITEL 1 -->
+  <section class="panel chapter" id="chapter1">
+    <div class="chapter-tag">Kapitel 1 · Den første gåde</div>
+    <h2>Find den hemmelige nøgle 🗝️</h2>
+    <p>Før du kan begynde, skal du finde den ting, der kan låse vores eventyr op.</p>
+    <div class="riddle">
+      Jeg har tænder, men kan ikke bide.<br>
+      Jeg åbner noget, men er ingen dør.<br>
+      Hvad er jeg?
+    </div>
+    <div class="object-grid" id="keyGrid">
+      <button class="object" onclick="tryKey('🎁')">🎁</button>
+      <button class="object" onclick="tryKey('🗝️')">🗝️</button>
+      <button class="object" onclick="tryKey('🔔')">🔔</button>
+      <button class="object" onclick="tryKey('❤️')">❤️</button>
+    </div>
+    <p id="keyFeedback" class="small center">Tryk på den rigtige genstand.</p>
+  </section>
+
+  <!-- KAPITEL 2 -->
+  <section class="panel chapter hidden" id="chapter2">
+    <div class="chapter-tag">Kapitel 2 · Vores minder</div>
+    <h2>Kan du huske? 🧠</h2>
+    <p>Find de seks par. Hvert par gemmer på et lille symbol fra vores historie.</p>
+    <div class="memory-grid" id="memoryGrid"></div>
+    <p class="center small" id="memoryFeedback">0 af 6 par fundet</p>
+  </section>
+
+  <!-- KAPITEL 3 -->
+  <section class="panel chapter hidden" id="chapter3">
+    <div class="chapter-tag">Kapitel 3 · Hvor godt kender du os?</div>
+    <h2>Den lille kærlighedsquiz 💌</h2>
+    <p>Ét spørgsmål ad gangen. Du skal svare rigtigt for at komme videre – men pas på, for forkerte svar koster massage! 😏</p>
+
+    <div class="quiz-progress" id="quizProgress">Spørgsmål 1 af 4</div>
+    <div class="quiz-question">
+      <h3 id="quizQuestion"></h3>
+    </div>
+    <div class="quiz-answers" id="quizAnswers"></div>
+    <div class="quiz-feedback" id="quizFeedback"></div>
+    <div class="center">
+      <button class="btn green quiz-next hidden" id="quizNext" onclick="nextQuizQuestion()">Næste spørgsmål ❤️</button>
+    </div>
+  </section>
+
+  <!-- KAPITEL 4 -->
+  <section class="panel chapter hidden" id="chapter4">
+    <div class="chapter-tag">Kapitel 4 · Den skjulte mission</div>
+    <h2>Find de tre julesymboler 🔍</h2>
+    <p>Der gemmer sig tre særlige ting blandt alle de andre julefigurer. Følg ledetrådene én ad gangen.</p>
+    <div class="center">
+      <p class="gold" id="huntStepLabel">Ledetråd 1 af 3</p>
+      <div class="riddle" id="huntClue">Jeg behøver ikke være dyr, men hvis jeg er fra dig, er jeg dyrebar.</div>
+    </div>
+    <div class="object-grid" id="huntObjects"></div>
+    <p class="center small" id="huntFeedback">Find den rigtige genstand! 🔍</p>
+  </section>
+
+  <!-- KAPITEL 5 -->
+  <section class="panel chapter hidden" id="chapter5">
+    <div class="chapter-tag">Kapitel 5 · En lille præmie</div>
+    <h2>Held og kærlighed 🎁</h2>
+    <p>Nu er det tid til lidt held. Du får tre forsøg på lykkehjulet – se, hvad du vinder.</p>
+    <div class="wheel-pointer">▼</div>
+    <div class="wheel-area">
+      <canvas id="wheel" width="310" height="310"></canvas>
+    </div>
+    <div class="center">
+      <div class="spin-count" id="spinCount">Drej 1 af 3</div>
+      <button class="btn green" id="spinButton" onclick="spinWheel()">Drej lykkehjulet ✨</button>
+      <p class="prize" id="wheelPrize"></p>
+    </div>
+
+    <hr style="border:0;border-top:1px solid #e4d3bc;margin:28px 0">
+
+    <h3 class="center">En ekstra overraskelse ❤️</h3>
+    <p class="center">Skrab feltet for at afsløre din næste lille præmie.</p>
+    <div class="scratch">
+      <div class="scratch-reward">15 min hovedbunds- og ansigtsmassage ❤️</div>
+      <canvas id="scratchCanvas"></canvas>
+    </div>
+    <p class="small center" id="scratchFeedback">Skrab med fingeren eller musen for at afsløre præmien.</p>
+    <div class="center">
+      <button class="btn goldbtn hidden" id="scratchContinue" onclick="acknowledgeScratch()">Jeg har set min præmie ❤️</button>
+    </div>
+  </section>
+
+  <!-- KAPITEL 6 -->
+  <section class="panel chapter hidden" id="chapter6">
+    <div class="chapter-tag">Kapitel 6 · Det vigtigste</div>
+    <h2>Små beskeder fra mig til dig 💌</h2>
+    <p>Du har klaret alle udfordringerne. Nu må du åbne de små kuverter.</p>
+
+    <div class="envelopes">
+      <button class="envelope" onclick="openEnvelope(0)">💌<br>Åbn når du savner mig</button>
+      <button class="envelope" onclick="openEnvelope(1)">🎟️<br>Et lille jule-gavekort</button>
+      <button class="envelope" onclick="openEnvelope(2)">❤️<br>Mit bedste minde med dig</button>
+    </div>
+    <div class="message hidden" id="envelopeMessage"></div>
+    <div class="center">
+      <button class="btn goldbtn hidden" id="lettersContinue" onclick="finishLetters()">Jeg har læst alle brevene ❤️</button>
+    </div>
+
+    <hr style="border:0;border-top:1px solid #e4d3bc;margin:25px 0">
+    <h3 class="center">Nogle af grundene til, at jeg elsker dig</h3>
+    <div class="center" id="reasons">
+      <span class="reason">Dit smil ❤️</span>
+      <span class="reason">Din humor</span>
+      <span class="reason">Måden du får mig til at grine på</span>
+      <span class="reason">Dine kram</span>
+      <span class="reason">At være sammen med dig</span>
+      <span class="reason">Alle vores små øjeblikke</span>
+    </div>
+
+    <div class="center" style="margin-top:30px">
+      <div style="font-size:45px">🎄❤️🎄</div>
+      <h2>Glædelig jul, min skat</h2>
+      <p>Tak for alle vores minder. Jeg glæder mig til alle dem, vi stadig har til gode.</p>
+      <p class="serif" style="font-size:27px;color:var(--wine)">Jeg elsker dig ❤️</p>
+      <button class="btn goldbtn" onclick="celebrate()">Fejr vores historie ✨</button>
+    </div>
+  </section>
+</main>
+
+<footer>Made with love, just for you ❤️</footer>
+</div>
+
+<div class="modal hidden" id="modal">
+  <div class="modal-box">
+    <div style="font-size:48px" id="modalIcon">❤️</div>
+    <h2 id="modalTitle">Kapitel gennemført!</h2>
+    <p id="modalText">Du har klaret det!</p>
+    <button class="btn" onclick="closeModal()">Fortsæt eventyret ❤️</button>
+  </div>
+</div>
+
+<script>
+/* GEMT SPILSTATUS */
+const STORAGE_KEY="christmasLoveGame_v4";
+const defaultState={
+  unlocked:1,completed:[],keyDone:false,memoryDone:false,quizDone:false,
+  huntDone:false,wheelSpins:0,scratchDone:false,scratchAcknowledged:false,
+  envelopes:[false,false,false],lettersAcknowledged:false
+};
+
+let state=loadState();
+function loadState(){
+  try{
+    const saved=JSON.parse(localStorage.getItem(STORAGE_KEY));
+    return saved?{...defaultState,...saved}: {...defaultState};
+  }catch(e){return {...defaultState};}
+}
+function save(){localStorage.setItem(STORAGE_KEY,JSON.stringify(state));}
+
+/* LOGIN */
+function unlock(){
+  const value=document.getElementById("password").value.trim();
+  if(value==="030623"){
+    document.getElementById("login").classList.add("hidden");
+    document.getElementById("game").classList.remove("hidden");
+    renderNav();showChapter(state.unlocked);updateProgress();confettiBurst(70);
+  }else{
+    document.getElementById("loginError").textContent="Hmm, prøv igen ❤️";
+  }
+}
+document.getElementById("password").addEventListener("keydown",e=>{
+  if(e.key==="Enter")unlock();
+});
+
+/* NAVIGATION */
+const chapterNames=["Nøglen","Minder","Quiz","Mission","Præmier","Kuverter"];
+function renderNav(){
+  const nav=document.getElementById("nav");nav.innerHTML="";
+  chapterNames.forEach((name,i)=>{
+    const n=i+1,b=document.createElement("button");
+    b.textContent=(state.completed.includes(n)?"✓ ":"")+n+". "+name;
+    b.className=(n===state.unlocked?"active ":"")+(n>state.unlocked?"locked":"");
+    b.disabled=n>state.unlocked;b.onclick=()=>showChapter(n);nav.appendChild(b);
+  });
+}
+function showChapter(n){
+  if(n>state.unlocked)return;
+  document.querySelectorAll(".chapter").forEach(el=>el.classList.add("hidden"));
+  document.getElementById("chapter"+n).classList.remove("hidden");
+  if(n===4)createHunt();
+  if(n===5)setupScratch();
+  renderNav();
+  document.getElementById("chapter"+n).scrollIntoView({behavior:"smooth",block:"start"});
+}
+function updateProgress(){
+  const count=state.completed.length;
+  document.getElementById("progressLabel").textContent=count+" ud af 6 kapitler gennemført";
+  document.getElementById("progressBar").style.width=(count/6*100)+"%";
+}
+function completeChapter(n){
+  if(state.completed.includes(n))return;
+  state.completed.push(n);
+  if(n<6)state.unlocked=Math.max(state.unlocked,n+1);
+  save();updateProgress();renderNav();
+  document.getElementById("modalIcon").textContent="🎉";
+  document.getElementById("modalTitle").textContent="Kapitel gennemført!";
+  document.getElementById("modalText").textContent=
+    n===6?"Du har gennemført hele vores lille juleeventyr! ❤️":"Sådan! Du har låst op for næste kapitel.";
+  document.getElementById("modal").classList.remove("hidden");
+  confettiBurst(100);hearts();
+}
+function closeModal(){
+  document.getElementById("modal").classList.add("hidden");
+  if(state.unlocked<=6)showChapter(state.unlocked);
+}
+
+/* KAPITEL 1 */
+function tryKey(item){
+  if(state.keyDone)return;
+  if(item==="🗝️"){
+    state.keyDone=true;save();
+    document.getElementById("keyFeedback").textContent="Du fandt nøglen! Nu kan eventyret begynde ❤️";
+    document.querySelectorAll("#keyGrid .object").forEach(b=>{
+      if(b.textContent==="🗝️")b.classList.add("found");
+    });
+    confettiBurst(65);completeChapter(1);
+  }else{
+    document.getElementById("keyFeedback").textContent="Ikke helt! Tænk over ledetråden igen ❤️";
+  }
+}
+
+/* KAPITEL 2: MEMORY */
+const memoryIcons=["❤️","✈️","🍦","🛁","💆‍♂️","🎄"];
+let firstCard=null,secondCard=null,lockMemory=false,matchedPairs=0;
+function createMemory(){
+  const grid=document.getElementById("memoryGrid");
+  if(grid.dataset.ready)return;grid.dataset.ready="1";
+  const cards=[...memoryIcons,...memoryIcons].sort(()=>Math.random()-.5);
+  cards.forEach((icon,index)=>{
+    const b=document.createElement("button");
+    b.className="memory-card";b.textContent="❄️";b.dataset.icon=icon;b.dataset.index=index;
+    b.onclick=()=>flipMemory(b);grid.appendChild(b);
+  });
+}
+function flipMemory(card){
+  if(lockMemory||card.classList.contains("matched")||card===firstCard||state.memoryDone)return;
+  card.textContent=card.dataset.icon;card.classList.add("open");
+  if(!firstCard){firstCard=card;return;}
+  secondCard=card;lockMemory=true;
+  if(firstCard.dataset.icon===secondCard.dataset.icon){
+    firstCard.classList.add("matched");secondCard.classList.add("matched");
+    firstCard.classList.remove("open");secondCard.classList.remove("open");
+    matchedPairs++;
+    document.getElementById("memoryFeedback").textContent=matchedPairs+" af 6 par fundet ❤️";
+    firstCard=null;secondCard=null;lockMemory=false;
+    if(matchedPairs===6){
+      state.memoryDone=true;save();confettiBurst(80);
+      setTimeout(()=>completeChapter(2),500);
+    }
+  }else{
+    setTimeout(()=>{
+      firstCard.textContent="❄️";secondCard.textContent="❄️";
+      firstCard.classList.remove("open");secondCard.classList.remove("open");
+      firstCard=null;secondCard=null;lockMemory=false;
+    },850);
+  }
+}
+
+/* KAPITEL 3: QUIZ – ET SPØRGSMÅL AD GANGEN */
+const questions=[
+  {q:"Hvor mødte vi hinanden første gang?",answers:["Hovedbanegården","I biografen","Til en fest"],correct:0},
+  {q:"Hvem er bedst til at give massage?",answers:["Mig","Dig (selvfølgelig)","Ingen af os"],correct:1},
+  {q:"Hvad er min yndlingsdessert?",answers:["Kage","Is","Pandekager"],correct:1},
+  {q:"Hvilket minde er særligt for os?",answers:["Vores middagslure","En shoppingtur","En filmaften"],correct:0}
+];
+const massagePenalties=[
+  "Øv, forkert! Du skylder Elisa en omgang rygmassage 💆‍♂️",
+  "Øv, forkert igen! Så skylder du også Elisa en omgang hovedbundsmassage 💆",
+  "Ikke rigtigt! Nu skylder du Elisa en omgang fodmassage 🦶",
+  "Hov, prøv igen! Det bliver vist til endnu en omgang skuldermassage ❤️"
+];
+let quizIndex=0,quizWrongAttempts=0,quizLocked=false;
+
+function renderQuizQuestion(){
+  const q=questions[quizIndex];
+  document.getElementById("quizProgress").textContent="Spørgsmål "+(quizIndex+1)+" af "+questions.length;
+  document.getElementById("quizQuestion").textContent=q.q;
+  document.getElementById("quizFeedback").textContent="";
+  document.getElementById("quizNext").classList.add("hidden");
+  const answers=document.getElementById("quizAnswers");answers.innerHTML="";
+  q.answers.forEach((answer,i)=>{
+    const b=document.createElement("button");
+    b.className="quiz-answer";b.textContent=answer;
+    b.onclick=()=>checkQuizAnswer(i,b);
+    answers.appendChild(b);
+  });
+}
+function checkQuizAnswer(index,button){
+  if(quizLocked)return;
+  const q=questions[quizIndex];
+  const feedback=document.getElementById("quizFeedback");
+
+  if(index===q.correct){
+    quizLocked=true;
+    button.classList.add("correct");
+    document.querySelectorAll(".quiz-answer").forEach(b=>b.disabled=true);
+    feedback.innerHTML='<span class="yay">YAAAAAY! 🎉❤️</span>';
+    confettiBurst(75);hearts();playTone(750);
+
+    setTimeout(()=>{
+      quizIndex++;quizWrongAttempts=0;quizLocked=false;
+      if(quizIndex<questions.length){
+        renderQuizQuestion();
+      }else{
+        state.quizDone=true;save();
+        completeChapter(3);
+      }
+    },1500);
+  }else{
+    quizWrongAttempts++;
+    button.classList.add("wrong");button.disabled=true;
+    const penalty=massagePenalties[Math.min(quizWrongAttempts-1,massagePenalties.length-1)];
+    feedback.textContent=penalty;
+    playTone(200);
+  }
+}
+
+/* KAPITEL 4: SKJULTE SYMBOLER – GAVE, STJERNE, HJERTE */
+const targetData=[
+  {icon:"🎁",clue:"Jeg behøver ikke være dyr, men hvis jeg er fra dig, er jeg dyrebar."},
+  {icon:"⭐",clue:"Jeg lyser på himlen, men pynter også juletræet."},
+  {icon:"❤️",clue:"Jeg er ikke en gave, men noget af det bedste, du kan give."}
+];
+let huntStep=0;
+function createHunt(){
+  const grid=document.getElementById("huntObjects");
+  if(grid.dataset.ready)return;grid.dataset.ready="1";
+  const things=["🎄","🍪","🎀","🕯️","🎅","❄️","🎁","🎁","⭐","🧸","❤️","🍬","🦌","☃️","🧦","🍭"];
+  things.sort(()=>Math.random()-.5);updateHuntClue();
+  things.forEach(item=>{
+    const b=document.createElement("button");b.className="object";b.textContent=item;
+    b.onclick=()=>{
+      if(b.classList.contains("found")||state.huntDone)return;
+      const current=targetData[huntStep];
+      if(item===current.icon){
+        b.classList.add("found");confettiBurst(45);hearts();playTone(600);
+        huntStep++;
+        if(huntStep===3){
+          state.huntDone=true;save();
+          document.getElementById("huntFeedback").textContent="Du fandt alle tre symboler! Du klarede missionen! ❤️";
+          completeChapter(4);
+        }else{updateHuntClue();}
+      }else{
+        b.classList.add("wrong");
+        document.getElementById("huntFeedback").textContent="Det var ikke den rigtige genstand. Læs ledetråden igen ❤️";
+        playTone(200);setTimeout(()=>b.classList.remove("wrong"),500);
+      }
+    };
+    grid.appendChild(b);
+  });
+}
+function updateHuntClue(){
+  document.getElementById("huntStepLabel").textContent="Ledetråd "+(huntStep+1)+" af 3";
+  document.getElementById("huntClue").textContent=targetData[huntStep].clue;
+  document.getElementById("huntFeedback").textContent="Find den rigtige genstand! 🔍";
+}
+
+/* KAPITEL 5: LYKKEHJUL */
+const prizes=[
+  "10 min massage 💆‍♂️","Valgfri middag 🍽️","Is-date 🍦",
+  "Filmaften 🎬","Morgenmad i sengen 🥐","Kram & kys ❤️"
+];
+const wheel=document.getElementById("wheel");
+const wheelCtx=wheel.getContext("2d");
+let wheelRotation=0,wheelSpinning=false;
+function drawWheel(){
+  const cx=155,cy=155,r=150;
+  const colors=["#7d293f","#1d4b3b","#c19a51","#8c3d4d","#315d49","#d8b66d"];
+  wheelCtx.clearRect(0,0,310,310);
+  prizes.forEach((prize,i)=>{
+    const start=(i*2*Math.PI/6)-Math.PI/2,end=((i+1)*2*Math.PI/6)-Math.PI/2;
+    wheelCtx.beginPath();wheelCtx.moveTo(cx,cy);wheelCtx.arc(cx,cy,r,start,end);
+    wheelCtx.closePath();wheelCtx.fillStyle=colors[i];wheelCtx.fill();
+    wheelCtx.strokeStyle="#f5dfad";wheelCtx.lineWidth=2;wheelCtx.stroke();
+    wheelCtx.save();wheelCtx.translate(cx,cy);wheelCtx.rotate(start+Math.PI/6);
+    wheelCtx.textAlign="right";wheelCtx.fillStyle="#fff8ed";wheelCtx.font="bold 12px sans-serif";
+    wheelCtx.fillText(prize.split(" ").slice(0,2).join(" "),r-13,5);wheelCtx.restore();
+  });
+  wheelCtx.beginPath();wheelCtx.arc(cx,cy,20,0,Math.PI*2);
+  wheelCtx.fillStyle="#f7e6bd";wheelCtx.fill();wheelCtx.strokeStyle="#a77c37";wheelCtx.lineWidth=3;wheelCtx.stroke();
+}
+drawWheel();
+
+/* De tre mulige gevinster er skjulte blandt hjulets seks felter.
+   De øvrige felter kan ses, men hjulet stopper aldrig på dem. */
+const possibleWinningSlices=[0,3,5];
+
+function spinWheel(){
+  if(wheelSpinning||state.wheelSpins>=3)return;
+  wheelSpinning=true;
+  document.getElementById("spinButton").disabled=true;
+  document.getElementById("wheelPrize").textContent="Hjulet drejer... ✨";
+
+  const selected=possibleWinningSlices[Math.floor(Math.random()*possibleWinningSlices.length)];
+  const segment=360/prizes.length;
+  const center=selected*segment+segment/2;
+  const finalAngle=360-center;
+
+  wheelRotation+=360*6+finalAngle;
+  wheel.style.transform="rotate("+wheelRotation+"deg)";
+
+  setTimeout(()=>{
+    wheelSpinning=false;
+    state.wheelSpins++;
+    save();
+    document.getElementById("wheelPrize").textContent="Du vandt: "+prizes[selected];
+    document.getElementById("spinCount").textContent=
+      state.wheelSpins<3?"Du har brugt "+state.wheelSpins+" af 3 drejninger":"Du har brugt alle 3 drejninger ❤️";
+    confettiBurst(70);hearts();
+    if(state.wheelSpins<3){
+      document.getElementById("spinButton").disabled=false;
+      document.getElementById("spinButton").textContent="Drej igen ✨";
+    }else{
+      document.getElementById("spinButton").textContent="Alle 3 drejninger brugt ❤️";
+      checkChapter5();
+    }
+  },4100);
+}
+
+/* KAPITEL 5: SKRABEFELT */
+let scratchReady=false,scratching=false,scratchMoves=0;
+function setupScratch(){
+  if(scratchReady||state.scratchDone)return;
+  const canvas=document.getElementById("scratchCanvas"),box=canvas.parentElement;
+  const width=box.clientWidth,height=box.clientHeight;
+  if(!width||!height)return;
+  scratchReady=true;
+  const dpr=Math.min(window.devicePixelRatio||1,2);
+  canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);
+  const ctx=canvas.getContext("2d");ctx.setTransform(dpr,0,0,dpr,0,0);
+  const grd=ctx.createLinearGradient(0,0,width,height);
+  grd.addColorStop(0,"#f1d58f");grd.addColorStop(.5,"#a97d31");grd.addColorStop(1,"#e8c47e");
+  ctx.fillStyle=grd;ctx.fillRect(0,0,width,height);
+  ctx.fillStyle="#49331b";ctx.font="bold 16px sans-serif";ctx.textAlign="center";
+  ctx.fillText("✨ SKRAB HER ✨",width/2,height/2+5);
+
+  function scratch(e){
+    if(!scratching||state.scratchDone)return;
+    const rect=canvas.getBoundingClientRect();
+    const x=e.clientX-rect.left,y=e.clientY-rect.top;
+    ctx.globalCompositeOperation="destination-out";
+    ctx.beginPath();ctx.arc(x,y,22,0,Math.PI*2);ctx.fill();
+    ctx.globalCompositeOperation="source-over";
+    scratchMoves++;if(scratchMoves%6===0)checkScratch();
+  }
+  canvas.addEventListener("pointerdown",e=>{
+    if(state.scratchDone)return;
+    scratching=true;canvas.setPointerCapture(e.pointerId);scratch(e);
+  });
+  canvas.addEventListener("pointermove",scratch);
+  canvas.addEventListener("pointerup",()=>{scratching=false;checkScratch();});
+  canvas.addEventListener("pointercancel",()=>{scratching=false;});
+}
+function checkScratch(){
+  if(state.scratchDone)return;
+  const canvas=document.getElementById("scratchCanvas"),ctx=canvas.getContext("2d");
+  const data=ctx.getImageData(0,0,canvas.width,canvas.height).data;
+  let clear=0,total=0;
+  for(let i=3;i<data.length;i+=48){total++;if(data[i]<100)clear++;}
+  if(total&&clear/total>=0.40){
+    state.scratchDone=true;save();
+    ctx.clearRect(0,0,canvas.width/Math.min(window.devicePixelRatio||1,2),canvas.height/Math.min(window.devicePixelRatio||1,2));
+    document.getElementById("scratchFeedback").textContent="🎉 Du har afsløret din præmie! ❤️";
+    document.getElementById("scratchContinue").classList.remove("hidden");
+    confettiBurst(130);hearts();playTone(750);
+  }
+}
+function acknowledgeScratch(){
+  state.scratchAcknowledged=true;save();
+  document.getElementById("scratchContinue").classList.add("hidden");
+  checkChapter5();
+}
+function checkChapter5(){
+  if(state.wheelSpins>=3&&state.scratchAcknowledged){
+    completeChapter(5);
+  }
+}
+
+/* KAPITEL 6: KUVERT */
+const envelopeMessages=[
+  "Husk at jeg elsker dig og kun er et opkald væk ❤️",
+  "Dette kort gælder til en valgfri kupon x2 🎟️",
+  "Vores dejlige middagslure eller da vi grinede i badet på vores ferie. Det er nogle af mine yndlingsminder med dig ❤️"
+];
+function openEnvelope(index){
+  if(state.envelopes[index])return;
+  const buttons=document.querySelectorAll(".envelope");
+  const message=document.getElementById("envelopeMessage");
+  message.textContent=envelopeMessages[index];
+  message.classList.remove("hidden");
+  buttons[index].classList.add("opened");
+  buttons[index].textContent="❤️ Åbnet";
+  state.envelopes[index]=true;save();
+
+  if(state.envelopes.every(Boolean)){
+    document.getElementById("lettersContinue").classList.remove("hidden");
+    document.getElementById("lettersContinue").scrollIntoView({behavior:"smooth",block:"center"});
+    confettiBurst(50);
+  }
+}
+function finishLetters(){
+  if(!state.envelopes.every(Boolean))return;
+  state.lettersAcknowledged=true;save();
+  document.getElementById("lettersContinue").classList.add("hidden");
+  completeChapter(6);
+}
+
+/* EFFEKTER */
+function confettiBurst(amount=50){
+  const layer=document.getElementById("confettiLayer");
+  const colors=["#d8b66d","#8b3047","#285b48","#fff0d4","#d98a9a"];
+  for(let i=0;i<amount;i++){
+    const piece=document.createElement("div");piece.className="confetti";
+    piece.style.left=Math.random()*100+"%";
+    piece.style.background=colors[Math.floor(Math.random()*colors.length)];
+    piece.style.animationDuration=(2+Math.random()*2)+"s";
+    piece.style.animationDelay=Math.random()*.5+"s";
+    layer.appendChild(piece);setTimeout(()=>piece.remove(),5000);
+  }
+}
+function hearts(){
+  const layer=document.getElementById("heartsLayer"),emojis=["❤️","💗","💕","💖","✨"];
+  for(let i=0;i<12;i++){
+    const heart=document.createElement("div");heart.className="floating-heart";
+    heart.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+    heart.style.left=Math.random()*100+"%";heart.style.animationDelay=Math.random()*.7+"s";
+    layer.appendChild(heart);setTimeout(()=>heart.remove(),4000);
+  }
+}
+function createSnow(){
+  for(let i=0;i<35;i++){
+    const flake=document.createElement("div");flake.className="snow";flake.textContent="❄";
+    flake.style.left=Math.random()*100+"%";flake.style.fontSize=(9+Math.random()*13)+"px";
+    flake.style.animationDuration=(7+Math.random()*12)+"s";
+    flake.style.animationDelay=(-Math.random()*15)+"s";document.body.appendChild(flake);
+  }
+}
+createSnow();
+
+let audioContext=null;
+function playTone(freq=500){
+  try{
+    audioContext=audioContext||new(window.AudioContext||window.webkitAudioContext)();
+    const oscillator=audioContext.createOscillator(),gain=audioContext.createGain();
+    oscillator.connect(gain);gain.connect(audioContext.destination);
+    oscillator.frequency.value=freq;oscillator.type="sine";
+    gain.gain.setValueAtTime(.08,audioContext.currentTime);
+    gain.gain.exponentialRampToValueAtTime(.001,audioContext.currentTime+.25);
+    oscillator.start();oscillator.stop(audioContext.currentTime+.25);
+  }catch(e){}
+}
+function celebrate(){confettiBurst(180);hearts();playTone(800);}
+
+/* START OG GENOPTAGELSE */
+createMemory();
+
+if(state.keyDone)document.getElementById("keyFeedback").textContent="Nøglen er allerede fundet ❤️";
+if(state.memoryDone)document.getElementById("memoryFeedback").textContent="Du har allerede fundet alle par ❤️";
+
+if(state.quizDone){
+  document.getElementById("quizProgress").textContent="Quizzen er gennemført";
+  document.getElementById("quizQuestion").textContent="Du klarede alle spørgsmål! ❤️";
+  document.getElementById("quizAnswers").innerHTML="";
+  document.getElementById("quizFeedback").textContent="YAAAAAY! 🎉";
+}else{
+  renderQuizQuestion();
+}
+
+if(state.huntDone)document.getElementById("huntFeedback").textContent="Missionen er allerede gennemført ❤️";
+
+if(state.wheelSpins>0){
+  document.getElementById("spinCount").textContent=
+    state.wheelSpins<3?"Du har brugt "+state.wheelSpins+" af 3 drejninger":"Du har brugt alle 3 drejninger ❤️";
+}
+if(state.wheelSpins>=3){
+  document.getElementById("spinButton").disabled=true;
+  document.getElementById("spinButton").textContent="Alle 3 drejninger brugt ❤️";
+}
+if(state.scratchDone){
+  document.getElementById("scratchFeedback").textContent="🎉 Du har afsløret din præmie! ❤️";
+  if(!state.scratchAcknowledged)document.getElementById("scratchContinue").classList.remove("hidden");
+}
+if(state.scratchAcknowledged)document.getElementById("scratchContinue").classList.add("hidden");
+
+document.querySelectorAll(".envelope").forEach((b,i)=>{
+  if(state.envelopes[i]){b.classList.add("opened");b.textContent="❤️ Åbnet";}
+});
+if(state.envelopes.some(Boolean)){
+  const lastOpened=state.envelopes.lastIndexOf(true);
+  document.getElementById("envelopeMessage").textContent=envelopeMessages[lastOpened];
+  document.getElementById("envelopeMessage").classList.remove("hidden");
+}
+if(state.envelopes.every(Boolean)&&!state.lettersAcknowledged){
+  document.getElementById("lettersContinue").classList.remove("hidden");
+}
+if(state.lettersAcknowledged)document.getElementById("lettersContinue").classList.add("hidden");
+</script>
+</body>
+</html>
